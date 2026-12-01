@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Sarmiento · Marketing, contenido y video con IA · KVRA</title>
+<meta property="og:title" content="Alex Sarmiento · Marketing que vende">
+<meta property="og:description" content="Estrategia, contenido, videos con IA, diseño, web y chatbots de WhatsApp. Cofundador de KVRA, Barranquilla.">
+<meta property="og:image" content="https://aasarmientov-kvra.github.io/alex-sarmiento-web/media/og.jpg">
+<meta name="description" content="Portafolio de Alex Sarmiento, cofundador de KVRA: estrategia, contenido para redes, videos con IA, diseño, web y chatbots de WhatsApp. Barranquilla, Colombia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#F3665F; --fucsia:#C641A6; --morado:#8A36CC; --crema:#FFF6EF; --tinta:#1E1424;
+    --tinta-2:#4E4354; --tinta-3:#85798B; --linea:#EADCD3;
+    --display:"Bricolage Grotesque","Inter",sans-serif; --text:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .label{font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+  h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.02}
+
+  /* barra */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  nav .who{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none}
+  nav .links{display:flex;gap:22px}
+  nav .links a{text-decoration:none;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2)}
+  nav .wa{background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;font-size:.8rem;padding:9px 16px;border-radius:999px}
+  @media (max-width:900px){nav .links{display:none}}
+  nav .who,nav .wa{white-space:nowrap}
+
+  /* portada */
+  .hero{background:var(--morado);color:#fff;overflow:hidden}
+  .hero .wrap{padding-top:72px;padding-bottom:64px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+  .hero .kick{display:inline-block;background:var(--crema);color:var(--tinta);padding:6px 12px;border-radius:999px;margin-bottom:26px}
+  .hero h1{font-size:clamp(3rem,8.4vw,7.2rem)}
+  .hero h1 span{display:block;color:#FFD3C7}
+  .hero .lede{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34ch;margin:26px 0 0}
+  .hero .side{border-left:2px solid rgba(255,255,255,.5);padding-left:22px}
+  .hero .side p{margin:0 0 14px;font-size:.98rem}
+  .hero .side b{display:block;font-family:var(--display);font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;font-size:.95rem}
+  .btn.light{background:var(--crema);color:var(--tinta)}
+  .btn.line{border:2px solid #fff;color:#fff}
+  .band{background:var(--coral);color:var(--tinta)}
+  .band .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}.hero .side{border-left:0;padding-left:0;border-top:2px solid rgba(255,255,255,.5);padding-top:20px}}
+
+  /* secciones */
+  section{padding:84px 0}
+  .shead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:38px;flex-wrap:wrap}
+  .shead h2{font-size:clamp(2.2rem,5vw,3.8rem);max-width:16ch}
+  .shead p{max-width:44ch;color:var(--tinta-2);margin:0}
+  .shead .label{color:var(--morado);display:block;margin-bottom:14px}
+
+  /* servicios */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--tinta)}
+  .svc article{padding:28px 26px 30px 0;border-bottom:1px solid var(--linea)}
+  .svc article:not(:nth-child(3n)){border-right:1px solid var(--linea);margin-right:0}
+  .svc article:not(:nth-child(3n+1)){padding-left:26px}
+  .svc .n{font-family:var(--display);font-size:2.6rem;color:var(--fucsia);line-height:1}
+  .svc h3{font-size:1.45rem;margin:12px 0 10px}
+  .svc p{margin:0;color:var(--tinta-2);font-size:.95rem}
+  @media (max-width:900px){.svc{grid-template-columns:1fr 1fr}.svc article{padding:24px 18px!important;border-right:0!important}.svc article:nth-child(odd){border-right:1px solid var(--linea)!important}}
+  @media (max-width:560px){.svc{grid-template-columns:1fr}.svc article,.svc article:nth-child(odd){border-right:0!important;padding-left:0!important}}
+
+  /* trabajo */
+  .work{background:var(--tinta);color:#fff}
+  .work .shead p{color:#cbbfd1}
+  .work .shead .label{color:var(--coral)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#2A1E31;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .card .media{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden}
+  .card .media img,.card .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .card .media.web img{object-position:top center}
+  .play{position:absolute;inset:auto 16px 16px auto;width:58px;height:58px;border-radius:50%;border:0;background:var(--crema);cursor:pointer;display:grid;place-items:center;transition:transform .2s;box-shadow:0 2px 10px rgba(30,20,36,.35)}
+  .play:hover{transform:scale(1.07)}
+  .play svg{width:20px;height:20px;margin-left:3px}
+  .tag{display:inline-block;background:var(--crema);color:var(--tinta);padding:4px 9px;border-radius:999px;margin-bottom:10px;font-size:.62rem}
+  .card .body{padding:20px 22px 24px}
+  .card .meta{color:var(--coral);margin-bottom:8px}
+  .card h3{font-size:1.6rem;margin-bottom:10px}
+  .card p{margin:0;color:#d9cfdd;font-size:.93rem}
+  .card .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .card .facts span{border:1px solid #5a4a62;color:#e6dcea;padding:4px 10px;border-radius:999px;font-size:.75rem}
+  .more{margin-top:34px;color:#cbbfd1;font-size:.95rem}
+  @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+  .card .media.wide{aspect-ratio:16/9}
+  .card .media.square{aspect-ratio:4/5}
+  .card .go{display:inline-block;margin-top:14px;color:var(--coral);font-weight:600;font-size:.9rem;text-decoration:none}
+  a.play{text-decoration:none}
+  .bots{background:var(--crema)}
+  .minis{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .mini .media{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+  .mini .media img,.mini .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mini .play{width:44px;height:44px;right:10px;bottom:10px}
+  .mini h3{font-size:1.05rem;margin-top:10px}
+  @media (max-width:900px){.minis{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:520px){.minis{grid-template-columns:repeat(2,1fr)}}
+  .own{background:#2A1E31}
+  .own .card{background:var(--tinta)}
+  .yt{padding-top:0}
+  @media (min-width:1101px){.four .grid{grid-template-columns:repeat(4,1fr)}.four .card h3{font-size:1.35rem}}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .stats span{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.85rem}
+
+  /* contacto */
+  .contact{background:var(--coral);color:var(--tinta);text-align:center}
+  .contact h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:14ch;margin:0 auto}
+  .contact p{max-width:46ch;margin:20px auto 30px}
+  footer{padding:26px 0;color:var(--tinta-2);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .sample{background:var(--tinta);color:#fff;text-align:center;font-size:.8rem;padding:8px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="who" href="#inicio">Alex Sarmiento</a>
+  <div class="links"><a href="#servicios">Lo que hago</a><a href="#trabajo">Trabajo</a><a href="#chatbots">Chatbots</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></div>
+  <a class="wa" href="https://wa.me/573004245318" target="_blank" rel="noopener">WhatsApp ↗</a>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+  <div>
+    <span class="kick label">Cofundador de KVRA · Barranquilla, Colombia</span>
+    <h1>Alex Sarmiento <span>Marketing que vende.</span></h1>
+    <p class="lede">Estrategia, contenido para redes, videos con IA, diseño, páginas web y chatbots de WhatsApp. Todo hecho para que tu marca consiga clientes.</p>
+    <div class="ctas">
+      <a class="btn light" href="#trabajo">Ver el trabajo ↓</a>
+      <a class="btn line" href="https://wa.me/573004245318" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    </div>
+  </div>
+  <aside class="side">
+    <p><b>Videos con IA</b>Comerciales, reels y series sin cámara ni locación.</p>
+    <p><b>Chatbots</b>Asistentes de WhatsApp que contestan al instante y agendan.</p>
+    <p><b>Marcas</b>Del manual de marca al contenido de cada semana.</p>
+  </aside>
+</div></header>
+<div class="band"><div class="wrap label"><span>Marca personal</span><span>Contenido</span><span>Video con IA</span><span>Diseño</span><span>Web</span><span>Automatización</span></div></div>
+
+<section id="servicios"><div class="wrap">
+  <div class="shead">
+    <div><span class="label">Lo que hago</span><h2>De la idea al cliente que escribe.</h2></div>
+    <p>Con KVRA armo la marca, la comunicación y las herramientas que la hacen vender.</p>
+  </div>
+  <div class="svc">
+    <article><div class="n">01</div><h3>Marca personal y estrategia</h3><p>Leo tu perfil y tus números, y armo el plan: qué decir, a quién y cada cuánto, para vender más o crecer en seguidores.</p></article>
+    <article><div class="n">02</div><h3>Contenido para redes</h3><p>Posts, carruseles, historias y guiones con tendencias que le sirven a tu nicho. Todo con tu marca.</p></article>
+    <article><div class="n">03</div><h3>Videos con IA</h3><p>Comerciales, reels y series hechos con inteligencia artificial, con tus personajes y tu producto de verdad.</p></article>
+    <article><div class="n">04</div><h3>Diseño</h3><p>Manuales de marca, catálogos de productos, presentaciones y piezas para imprimir.</p></article>
+    <article><div class="n">05</div><h3>Web</h3><p>Páginas y tiendas en línea que se ven bien en el celular y llevan a comprar o a escribir.</p></article>
+    <article><div class="n">06</div><h3>Chatbots y automatización</h3><p>Asistentes de WhatsApp que contestan a cualquier hora, agendan citas y dejan cada cliente anotado.</p></article>
+  </div>
+</div></section>
+
+<section class="work" id="trabajo"><div class="wrap">
+  <div class="shead">
+    <div><span class="label">Trabajo para clientes</span><h2>Hecho para clientes reales.</h2></div>
+    <p>Videos, webs y chatbots hechos para marcas reales. Dale play: los videos se ven aquí mismo.</p>
+  </div>
+  <div class="grid">
+<article class="card">
+      <div class="media"><img src="media/frank-lamadrid-operacion-4k.jpg" alt="Escena del video Operación 4K: una van se lleva un maletín médico" loading="lazy"><button class="play" data-src="media/frank-lamadrid-operacion-4k.mp4" aria-label="Reproducir Operación 4K"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Video con IA</span><div class="meta label">Frank Lamadrid · Cirujano plástico</div><h3>Operación 4K</h3><p>Una persecución con estilo de videojuego en la que el doctor es el héroe. Hecha con IA de principio a fin, sin cámara ni actores.</p><div class="facts"><span>Reel 9:16</span><span>62 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/autoluxury-lc300-vxr.jpg" alt="Toyota LC300 VXR del reel de AutoLuxury" loading="lazy"><button class="play" data-src="media/autoluxury-lc300-vxr.mp4" aria-label="Reproducir ¿Pagarías 819 millones?"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Reel</span><div class="meta label">AutoLuxury · Concesionario</div><h3>¿Pagarías 819 millones?</h3><p>El reel de la Toyota LC300 VXR: guion, edición y publicación en TikTok, Instagram y Facebook.</p><div class="facts"><span>Reel 9:16</span><span>89 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/yave-caso-autoluxury.jpg" alt="El bot de YAVE pregunta si ingresa el carro al inventario" loading="lazy"><button class="play" data-src="media/yave-caso-autoluxury.mp4" aria-label="Reproducir Un carro al inventario, por WhatsApp"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Chatbot</span><div class="meta label">YAVE × AutoLuxury · Concesionario</div><h3>Un carro al inventario, por WhatsApp</h3><p>YAVE es mi sistema para concesionarios. En AutoLuxury, el vendedor manda las fotos del carro por WhatsApp, la IA lee los datos y lo ingresa con un «Sí».</p><div class="facts"><span>Chatbot + software</span><span>Video 37 s</span><span>Dic 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media web"><img src="media/cies-tienda-web.jpg" alt="Portada de la tienda web de Cíes: Esencia que viste de sol" loading="lazy"></div>
+      <div class="body"><span class="tag label">Web</span><div class="meta label">Cíes · Marca de moda</div><h3>Diseño de la tienda en línea</h3><p>La tienda de la marca, con sus patrones pintados a mano, la colección y el carrito, pensada para comprar desde el celular. Está lista para lanzar.</p><div class="facts"><span>Tienda web</span><span>En preparación</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/isabella-pulgar-firmas.jpg" alt="Cuadro del tutorial de Isabella Pulgar" loading="lazy"><button class="play" data-src="media/isabella-pulgar-firmas.mp4" aria-label="Reproducir Cómo firmar la planilla"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Motion graphics</span><div class="meta label">Isabella Pulgar · Valientes por el Atlántico</div><h3>Cómo firmar la planilla</h3><p>Un tutorial animado que explica, paso a paso y sin enredos, cómo firmar la planilla de la campaña.</p><div class="facts"><span>Video 9:16</span><span>65 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/serifoods-salsas.jpg" alt="Las salsas Seri como personajes animados" loading="lazy"><button class="play" data-src="media/serifoods-salsas.mp4" aria-label="Reproducir Las salsas cobran vida"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Video con IA</span><div class="meta label">Serifoods · Salsas Seri</div><h3>Las salsas cobran vida</h3><p>Una campaña con las salsas Seri como personajes animados, hecha con IA: la de tomate y la BBQ salen a hacer de las suyas.</p><div class="facts"><span>Video 9:16</span><span>57 s</span><span>2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/mestieri-horno-a-tu-puerta.jpg" alt="Cuadro del video De mi horno a tu puerta de Mestieri Pizza" loading="lazy"><button class="play" data-src="media/mestieri-horno-a-tu-puerta.mp4" aria-label="Reproducir De mi horno a tu puerta"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Muestra</span><div class="meta label">Mestieri Pizza · Pizzería a domicilio</div><h3>De mi horno a tu puerta</h3><p>Una muestra animada para contar el domicilio de la pizzería en pocos segundos.</p><div class="facts"><span>Video 9:16</span><span>24 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/autoluxury-motor-biturbo.jpg" alt="Dibujo de un carro: más aire, más fuerza" loading="lazy"><button class="play" data-src="media/autoluxury-motor-biturbo.mp4" aria-label="Reproducir ¿Qué es un motor biturbo?"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Motion graphics</span><div class="meta label">AutoLuxury · Taller</div><h3>¿Qué es un motor biturbo?</h3><p>Un tema técnico explicado con dibujos, para que cualquiera lo entienda y termine escribiendo al taller.</p><div class="facts"><span>Video 9:16</span><span>58 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/autoluxury-alfonso-filtro.jpg" alt="Alfonso en el taller de AutoLuxury" loading="lazy"><button class="play" data-src="media/autoluxury-alfonso-filtro.mp4" aria-label="Reproducir El filtro que casi nadie revisa"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Video</span><div class="meta label">AutoLuxury · Taller</div><h3>El filtro que casi nadie revisa</h3><p>De la serie del taller con Alfonso: un consejo útil para dueños de carros híbridos, en 33 segundos.</p><div class="facts"><span>Video 9:16</span><span>33 s</span><span>Nov 2026</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="bots" id="chatbots"><div class="wrap">
+  <div class="shead">
+    <div><span class="label">Chatbots de WhatsApp</span><h2>Tu negocio contesta, aunque sean las 11&nbsp;p.&nbsp;m.</h2></div>
+    <p>Asistentes que responden al instante, agendan la cita y le pasan el cliente a una persona cuando hace falta. Así se ven en seis sectores.</p>
+  </div>
+  <div class="minis">
+<article class="mini"><div class="media"><img src="media/asistente-odontologia.jpg" alt="Asistente de WhatsApp para Odontología" loading="lazy"><button class="play" data-src="media/asistente-odontologia.mp4" aria-label="Reproducir el ejemplo de Odontología"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Odontología</h3></article><article class="mini"><div class="media"><img src="media/asistente-estetica.jpg" alt="Asistente de WhatsApp para Estética" loading="lazy"><button class="play" data-src="media/asistente-estetica.mp4" aria-label="Reproducir el ejemplo de Estética"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Estética</h3></article><article class="mini"><div class="media"><img src="media/asistente-veterinaria.jpg" alt="Asistente de WhatsApp para Veterinaria" loading="lazy"><button class="play" data-src="media/asistente-veterinaria.mp4" aria-label="Reproducir el ejemplo de Veterinaria"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Veterinaria</h3></article><article class="mini"><div class="media"><img src="media/asistente-inmobiliaria.jpg" alt="Asistente de WhatsApp para Inmobiliaria" loading="lazy"><button class="play" data-src="media/asistente-inmobiliaria.mp4" aria-label="Reproducir el ejemplo de Inmobiliaria"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Inmobiliaria</h3></article><article class="mini"><div class="media"><img src="media/asistente-gimnasio.jpg" alt="Asistente de WhatsApp para Gimnasio" loading="lazy"><button class="play" data-src="media/asistente-gimnasio.mp4" aria-label="Reproducir el ejemplo de Gimnasio"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Gimnasio</h3></article><article class="mini"><div class="media"><img src="media/asistente-academia.jpg" alt="Asistente de WhatsApp para Academia" loading="lazy"><button class="play" data-src="media/asistente-academia.mp4" aria-label="Reproducir el ejemplo de Academia"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Academia</h3></article>
+  </div>
+  <div class="stats"><span>Responde 24/7</span><span>Agenda en tu calendario</span><span>Anota cada cliente</span><span>Pasa a una persona</span></div>
+</div></section>
+
+<section class="work own four" id="proyectos"><div class="wrap">
+  <div class="shead">
+    <div><span class="label">Mis proyectos</span><h2>Lo que construyo para mí.</h2></div>
+    <p>Productos, sistemas y una marca personal donde pruebo primero lo que después le hago a mis clientes.</p>
+  </div>
+  <div class="grid">
+<article class="card">
+      <div class="media"><img src="media/yave-del-whatsapp-a-la-cita.jpg" alt="Corto de YAVE: del WhatsApp a la cita" loading="lazy"><button class="play" data-src="media/yave-del-whatsapp-a-la-cita.mp4" aria-label="Reproducir El sistema para concesionarios"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Software</span><div class="meta label">YAVE · Mi producto</div><h3>El sistema para concesionarios</h3><p>Inventario, ventas con sus contratos y taller, desde el celular. En este corto, el cliente escribe por WhatsApp y sale con la cita agendada.</p><div class="facts"><span>Serie de 6 cortos</span><span>36 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media square"><img src="media/caa-suite-deja-de-editar.jpg" alt="Post de CAA Suite: Deja de editar" loading="lazy"></div>
+      <div class="body"><span class="tag label">App</span><div class="meta label">CAA Suite · Fundador</div><h3>Reels con IA, sin editar</h3><p>Una app de escritorio donde agentes de IA llevan un video para redes del guion a la publicación. Hice la marca, el manual y su Instagram.</p><div class="facts"><span>Marca + contenido</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/torre-alesso.jpg" alt="Ilustración de la Torre de Alesso: un edificio con un piso por negocio" loading="lazy"></div>
+      <div class="body"><span class="tag label">Sistema</span><div class="meta label">Alesso Enterprises · Mi holding</div><h3>La Torre de Alesso</h3><p>El tablero de todos mis negocios: cada piso es una empresa, con directores de IA que leen los datos del día y me dicen qué hacer.</p><div class="facts"><span>Tablero con IA</span><span>2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/profe-entrena-agentes.jpg" alt="Cuadro del reel Entrena a tus agentes" loading="lazy"><button class="play" data-src="media/profe-entrena-agentes.mp4" aria-label="Reproducir Entrena a tus agentes"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Reel</span><div class="meta label">Profe Alesso · Mi marca personal</div><h3>Entrena a tus agentes</h3><p>Cómo entreno a los subagentes de IA que trabajan conmigo: cada error se vuelve una regla que no se repite.</p><div class="facts"><span>Reel 9:16</span><span>53 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/profe-ups-no-gira.jpg" alt="Cuadro del reel de UPS" loading="lazy"><button class="play" data-src="media/profe-ups-no-gira.mp4" aria-label="Reproducir La empresa que no gira a la izquierda"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Reel</span><div class="meta label">Profe Alesso · Mi marca personal</div><h3>La empresa que no gira a la izquierda</h3><p>Una historia de negocios contada en un reel, con voz y cierre de marca. Publicado en TikTok y Facebook.</p><div class="facts"><span>Reel 9:16</span><span>72 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/academy-comercial-curso.jpg" alt="Cuadro del comercial del curso" loading="lazy"><button class="play" data-src="media/academy-comercial-curso.mp4" aria-label="Reproducir Mi curso de video con IA"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Curso</span><div class="meta label">Las Lessons de Alesso · Academy</div><h3>Mi curso de video con IA</h3><p>El comercial de apertura del curso en vivo, donde enseño a dirigir videos con IA en vez de solo escribir prompts.</p><div class="facts"><span>Video 9:16</span><span>24 s</span><span>Oct 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media"><img src="media/kvra-como-trabajamos.jpg" alt="Cuadro del video Cómo trabajamos de KVRA" loading="lazy"><button class="play" data-src="media/kvra-como-trabajamos.mp4" aria-label="Reproducir Cómo trabajamos"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Motion graphics</span><div class="meta label">KVRA · La agencia</div><h3>Cómo trabajamos</h3><p>El video con el que le explicamos a un cliente nuevo, en medio minuto, cómo es trabajar con KVRA.</p><div class="facts"><span>Video 9:16</span><span>31 s</span><span>Nov 2026</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="work own yt" id="canales"><div class="wrap">
+  <div class="shead">
+    <div><span class="label">Canales de YouTube</span><h2>Tres canales, tres públicos.</h2></div>
+    <p>Ciencia en inglés, canciones para bebés y gameplay narrado, hechos de principio a fin.</p>
+  </div>
+  <div class="grid">
+<article class="card">
+      <div class="media wide"><img src="media/whatif-who-survives.jpg" alt="Miniatura de Who survives?" loading="lazy"><a class="play" href="https://youtu.be/zNY4lxiBEDY" target="_blank" rel="noopener" aria-label="Ver Who survives? en YouTube"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></a></div>
+      <div class="body"><span class="tag label">YouTube</span><div class="meta label">What If Spin Lab · Ciencia, en inglés</div><h3>Who survives?</h3><p>Un canal de ciencia «¿y si…?» hecho 100 % en motion graphics por código. Este video dura 7 minutos.</p><div class="facts"><span>Video</span><span>7 min</span><span>2026</span></div><a class="go" href="https://youtu.be/zNY4lxiBEDY" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>
+    </article>
+<article class="card">
+      <div class="media wide"><img src="media/lulomba-whos-on-my-back.jpg" alt="Miniatura de Lulomba" loading="lazy"><a class="play" href="https://youtu.be/A3IfXNy6LVA" target="_blank" rel="noopener" aria-label="Ver Who&#x27;s On My Back? en YouTube"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></a></div>
+      <div class="body"><span class="tag label">YouTube</span><div class="meta label">Lulomba · Para bebés, en inglés</div><h3>Who&#x27;s On My Back?</h3><p>Canciones con animales animados para bebés de 0 a 3 años, para ver en familia.</p><div class="facts"><span>Video</span><span>2 min</span><span>Nov 2026</span></div><a class="go" href="https://youtu.be/A3IfXNy6LVA" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>
+    </article>
+<article class="card">
+      <div class="media wide"><img src="media/cinco-estrellas-mision-1.jpg" alt="Miniatura de Cinco Estrellas" loading="lazy"><a class="play" href="https://youtu.be/MrxChWTwKpk" target="_blank" rel="noopener" aria-label="Ver Misión 1: Phoenix en YouTube"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></a></div>
+      <div class="body"><span class="tag label">YouTube</span><div class="meta label">Cinco Estrellas · Gameplay narrado</div><h3>Misión 1: Phoenix</h3><p>Guías de misiones narradas por mí, con edición y miniaturas propias.</p><div class="facts"><span>Video</span><span>2,6 min</span><span>Nov 2026</span></div><a class="go" href="https://youtu.be/MrxChWTwKpk" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+  <h2>¿Hablamos de tu marca?</h2>
+  <p>Cuéntame qué vendes y a quién, y miramos juntos por dónde empezar.</p>
+  <a class="btn light" href="https://wa.me/573004245318" target="_blank" rel="noopener">Escríbeme por WhatsApp · 300 424 5318</a>
+</div></section>
+
+<footer><div class="wrap"><span>Alex Sarmiento · KVRA · Barranquilla, Colombia</span><span>kvraagency02@gmail.com · @kvraagency</span></div></footer>
+
+<script>
+  document.querySelectorAll('button.play').forEach(function(b){
+    b.addEventListener('click',function(){
+      var box=b.parentElement, v=document.createElement('video');
+      v.src=b.dataset.src; v.controls=true; v.autoplay=true; v.playsInline=true;
+      box.querySelectorAll('img,.play').forEach(function(e){e.remove()});
+      box.appendChild(v);
+    });
+  });
+</script>
+</body>
+</html>
