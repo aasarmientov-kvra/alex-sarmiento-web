@@ -103,6 +103,10 @@
   .mini .media img,.mini .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .mini .play{width:44px;height:44px;right:10px;bottom:10px}
   .mini h3{font-size:1.05rem;margin-top:10px}
+  .mini h3 small{font-family:var(--text);font-weight:600;font-size:.8rem;color:var(--tinta-3);margin-left:6px}
+  .minis.four-up{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:520px){.minis.four-up{grid-template-columns:repeat(2,1fr)}}
+  .serie{background:#FBE9F4}
   @media (max-width:900px){.minis{grid-template-columns:repeat(3,1fr)}}
   @media (max-width:520px){.minis{grid-template-columns:repeat(2,1fr)}}
   .own{background:#2A1E31}
@@ -169,6 +173,10 @@
   </div>
   <div class="grid">
 <article class="card">
+      <div class="media"><img src="media/lumeva-laboratorio.jpg" alt="Dos científicas en el laboratorio rosa de Lumeva" loading="lazy"><button class="play" data-src="media/lumeva-laboratorio.mp4" aria-label="Reproducir El laboratorio de Lumeva"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Video con IA</span><div class="meta label">Lumeva · Ornella Sierra</div><h3>El laboratorio de Lumeva</h3><p>Un comercial hecho con IA para las gomitas de Lumeva: dos científicas en un laboratorio rosa dan con la fórmula.</p><div class="facts"><span>Video 9:16</span><span>65 s</span><span>2026</span></div></div>
+    </article>
+<article class="card">
       <div class="media"><img src="media/frank-lamadrid-operacion-4k.jpg" alt="Escena del video Operación 4K: una van se lleva un maletín médico" loading="lazy"><button class="play" data-src="media/frank-lamadrid-operacion-4k.mp4" aria-label="Reproducir Operación 4K"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
       <div class="body"><span class="tag label">Video con IA</span><div class="meta label">Frank Lamadrid · Cirujano plástico</div><h3>Operación 4K</h3><p>Una persecución con estilo de videojuego en la que el doctor es el héroe. Hecha con IA de principio a fin, sin cámara ni actores.</p><div class="facts"><span>Reel 9:16</span><span>62 s</span><span>Nov 2026</span></div></div>
     </article>
@@ -203,6 +211,10 @@
 <article class="card">
       <div class="media"><img src="media/autoluxury-alfonso-filtro.jpg" alt="Alfonso en el taller de AutoLuxury" loading="lazy"><button class="play" data-src="media/autoluxury-alfonso-filtro.mp4" aria-label="Reproducir El filtro que casi nadie revisa"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
       <div class="body"><span class="tag label">Video</span><div class="meta label">AutoLuxury · Taller</div><h3>El filtro que casi nadie revisa</h3><p>De la serie del taller con Alfonso: un consejo útil para dueños de carros híbridos, en 33 segundos.</p><div class="facts"><span>Video 9:16</span><span>33 s</span><span>Nov 2026</span></div></div>
+    </article>
+<article class="card">
+      <div class="media wide"><img src="media/westcol-anuncio.jpg" alt="Estudio de música donde Humberto anuncia a Westcol" loading="lazy"><button class="play" data-src="media/westcol-anuncio.mp4" aria-label="Reproducir El DJ más viral de Latinoamérica"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Video</span><div class="meta label">Humberto · Anuncio de Westcol</div><h3>El DJ más viral de Latinoamérica</h3><p>El video con el que Humberto anuncia a Westcol: suspenso, efectos de película y un remate que no se ve venir.</p><div class="facts"><span>Video 16:9</span><span>36 s</span><span>2026</span></div></div>
     </article>
   </div>
 </div></section>
@@ -245,6 +257,10 @@
       <div class="body"><span class="tag label">Reel</span><div class="meta label">Profe Alesso · Mi marca personal</div><h3>La empresa que no gira a la izquierda</h3><p>Una historia de negocios contada en un reel, con voz y cierre de marca. Publicado en TikTok y Facebook.</p><div class="facts"><span>Reel 9:16</span><span>72 s</span><span>Nov 2026</span></div></div>
     </article>
 <article class="card">
+      <div class="media"><img src="media/escuelita-video-ia.jpg" alt="Alex frente a un Ferrari rojo en Mónaco, del anuncio de la escuelita" loading="lazy"><button class="play" data-src="media/escuelita-video-ia.mp4" aria-label="Reproducir Aprende a editar videos con IA"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
+      <div class="body"><span class="tag label">Curso</span><div class="meta label">Profe Alesso · Mi escuelita</div><h3>Aprende a editar videos con IA</h3><p>El anuncio de mi escuelita, donde enseño a hacer videos con IA que se ven de película.</p><div class="facts"><span>Video 9:16</span><span>59 s</span><span>2026</span></div></div>
+    </article>
+<article class="card">
       <div class="media"><img src="media/academy-comercial-curso.jpg" alt="Cuadro del comercial del curso" loading="lazy"><button class="play" data-src="media/academy-comercial-curso.mp4" aria-label="Reproducir Mi curso de video con IA"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div>
       <div class="body"><span class="tag label">Curso</span><div class="meta label">Las Lessons de Alesso · Academy</div><h3>Mi curso de video con IA</h3><p>El comercial de apertura del curso en vivo, donde enseño a dirigir videos con IA en vez de solo escribir prompts.</p><div class="facts"><span>Video 9:16</span><span>24 s</span><span>Oct 2026</span></div></div>
     </article>
@@ -255,7 +271,17 @@
   </div>
 </div></section>
 
-<section class="work own yt" id="canales"><div class="wrap">
+<section class="bots serie" id="serie"><div class="wrap">
+  <div class="shead">
+    <div><span class="label">Serie con IA · CAA Suite</span><h2>Una serie de acción, hecha sin cámaras.</h2></div>
+    <p>Cuatro capítulos con los mismos personajes de principio a fin, para promocionar CAA Suite, mi fábrica de reels. Todo generado con IA.</p>
+  </div>
+  <div class="minis four-up">
+<article class="mini"><div class="media"><img src="media/caa-serie-2.jpg" alt="Capítulo 1 de la serie de acción para CAA Suite" loading="lazy"><button class="play" data-src="media/caa-serie-2.mp4" aria-label="Reproducir Capítulo 1"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Capítulo 1 <small>1:32</small></h3></article><article class="mini"><div class="media"><img src="media/caa-serie-3.jpg" alt="Capítulo 2 de la serie de acción para CAA Suite" loading="lazy"><button class="play" data-src="media/caa-serie-3.mp4" aria-label="Reproducir Capítulo 2"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Capítulo 2 <small>1:32</small></h3></article><article class="mini"><div class="media"><img src="media/caa-serie-4.jpg" alt="Capítulo 3 de la serie de acción para CAA Suite" loading="lazy"><button class="play" data-src="media/caa-serie-4.mp4" aria-label="Reproducir Capítulo 3"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Capítulo 3 <small>1:19</small></h3></article><article class="mini"><div class="media"><img src="media/caa-serie-1.jpg" alt="Capítulo 4 · Final de la serie de acción para CAA Suite" loading="lazy"><button class="play" data-src="media/caa-serie-1.mp4" aria-label="Reproducir Capítulo 4 · Final"><svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z" fill="#1E1424"/></svg></button></div><h3>Capítulo 4 · Final <small>2:13</small></h3></article>
+  </div>
+</div></section>
+
+<section class="work own" id="canales"><div class="wrap">
   <div class="shead">
     <div><span class="label">Canales de YouTube</span><h2>Tres canales, tres públicos.</h2></div>
     <p>Ciencia en inglés, canciones para bebés y gameplay narrado, hechos de principio a fin.</p>
