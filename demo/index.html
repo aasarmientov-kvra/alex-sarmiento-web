@@ -131,16 +131,35 @@
   function flow(k){(C.flows[k]||showMenu)()}
   function route(text){for(var i=0;i<C.keys.length;i++){if(C.keys[i][0].test(text)){return flow(C.keys[i][1])}}
     if(C.menu.indexOf(text)>=0)return flow(text);
+    if(parseDay(text))return book();
     bot('Te entiendo. Para ayudarte mejor, elige una opción o escríbeme con tus palabras:');setOpts(C.menu,route)}
-  function user(text){LAST=text;opts.innerHTML='';add(text,'out');var cb=waiting;waiting=null;if(cb)cb(text);else route(text);showCta()}
-  function days(){var out=[],d=new Date(),names=['dom','lun','mar','mié','jue','vie','sáb'],mon=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-    while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()!==0)out.push(names[d.getDay()][0].toUpperCase()+names[d.getDay()].slice(1)+' '+d.getDate()+' '+mon[d.getMonth()])}return out}
-  function book(){ask('¡Con gusto! ¿Qué día te queda mejor para '+C.bookWhat+'?',days(),function(d){
-      ask('Perfecto. Tengo estos horarios libres el '+d+':',['8:00 a. m.','10:00 a. m.','2:30 p. m.'],function(h){
+  // Lo escrito se atiende cuando el asistente termina de hablar, así no se pierde si llega mientras dice «escribiendo…»
+  function user(text){LAST=text;opts.innerHTML='';add(text,'out');queue.then(function(){opts.innerHTML='';var cb=waiting;waiting=null;if(cb)cb(text);else route(text)});showCta()}
+  var DN=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function label(d){return DN[d.getDay()][0].toUpperCase()+DN[d.getDay()].slice(1)+' '+d.getDate()+' '+MON[d.getMonth()]}
+  function days(){var out=[],d=new Date();
+    while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()!==0)out.push(label(d))}return out}
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  // Entiende un día escrito: «martes», «el Miércoles», «sabado», «mañana», «pasado mañana» o la opción tal cual. Devuelve {l:'Mar 8 dic', sun:false} o null.
+  function parseDay(text){var s=norm(text).replace(/\b(en|por|de|a)\s+la\s+manana\b|\bhasta\s+manana\b/g,' '),d=new Date(),off=null;d.setHours(12,0,0,0);
+    for(var k=1;k<=7;k++){var x=new Date(d);x.setDate(d.getDate()+k);if(norm(label(x))===s.trim())return {l:label(x),sun:x.getDay()===0}}
+    var W=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+    for(var i=0;i<7;i++){if(new RegExp('\\b'+W[i]+'s?\\b').test(s)){off=(i-d.getDay()+7)%7||7;break}}
+    if(off===null){if(/\bpasado\s+manana\b/.test(s))off=2;else if(/\bmanana\b/.test(s))off=1}
+    if(off===null)return null;d.setDate(d.getDate()+off);return {l:label(d),sun:d.getDay()===0}}
+  function book(){var first=parseDay(LAST);
+    function hours(d){var sat=/^Sáb/.test(d);
+      ask('Perfecto. Tengo estos horarios libres el '+d+':',sat?['8:00 a. m.','10:00 a. m.']:['8:00 a. m.','10:00 a. m.','2:30 p. m.'],function(h){
         bot(C.who);waitText(function(p){
           if(C.who2){bot(C.who2);waitText(function(k){bot(C.done(d,h,p,k));finish()})}
           else{bot(C.done(d,h,p));finish()}
-        })})})}
+        })})}
+    function pickDay(t){var r=parseDay(t);
+      if(r&&!r.sun)return hours(r.l);
+      bot(r?'Los domingos no atendemos. ¿Qué otro día te sirve?':'No alcancé a entender el día. Escríbeme, por ejemplo, «martes» o «mañana», o toca una opción:');setOpts(days(),pickDay)}
+    if(first&&!first.sun){bot('¡Con gusto! Te agendo '+C.bookWhat+' para el '+first.l+'.');hours(first.l)}
+    else if(first){bot('¡Con gusto! Los domingos no atendemos. ¿Qué otro día te sirve?');setOpts(days(),pickDay)}
+    else ask('¡Con gusto! ¿Qué día te queda mejor para '+C.bookWhat+'?',days(),pickDay)}
   function waitText(cb){queue.then(function(){opts.innerHTML='';waiting=cb;document.getElementById('t').focus()})}
   function human(){bot('Listo, le paso tu conversación al equipo '+DE+'. Te escriben apenas estén disponibles; ya quedó anotada tu pregunta para que no tengas que repetirla.');finish()}
   function finish(){queue.then(function(){setOpts(['Tengo otra pregunta'],function(){showMenu()});showCta(true)})}
